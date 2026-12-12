@@ -12,6 +12,7 @@
     <string name="label_backup">備份與還原</string>
     <string name="label_migration">遷移</string>
     <string name="label_extensions">擴充套件</string>
+    <string name="label_js_sources">JS 源</string>
     <string name="label_extension_info">擴充套件資訊</string>
     <string name="label_help">說明</string>
     <string name="action_settings">設定</string>

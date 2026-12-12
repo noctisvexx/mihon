@@ -11,6 +11,7 @@ import dev.zacsweers.metrox.viewmodel.metroViewModel
 import eu.kanade.presentation.components.TabbedScreen
 import eu.kanade.tachiyomi.ui.browse.extension.ExtensionsViewModel
 import eu.kanade.tachiyomi.ui.browse.extension.extensionsTab
+import eu.kanade.tachiyomi.ui.browse.js.jsSourcesTab
 import eu.kanade.tachiyomi.ui.browse.migration.sources.migrateSourceTab
 import eu.kanade.tachiyomi.ui.browse.source.sourcesTab
 import eu.kanade.tachiyomi.ui.home.TopLevelRoute
@@ -31,6 +32,7 @@ fun BrowseTab() {
     val tabs = listOf(
         sourcesTab(),
         extensionsTab(extensionsViewModel),
+        jsSourcesTab(),
         migrateSourceTab(),
     )
 

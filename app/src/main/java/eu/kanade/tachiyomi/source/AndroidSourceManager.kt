@@ -11,6 +11,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
@@ -19,6 +20,7 @@ import mihon.core.metro.AppCoroutineScope
 import tachiyomi.domain.source.model.StubSource
 import tachiyomi.domain.source.repository.StubSourceRepository
 import tachiyomi.domain.source.service.SourceManager
+import tachiyomi.source.js.JsSourceManager
 import tachiyomi.source.local.LocalSource
 import java.util.concurrent.ConcurrentHashMap
 
@@ -30,6 +32,7 @@ class AndroidSourceManager(
     private val extensionManager: ExtensionManager,
     private val sourceRepository: StubSourceRepository,
     private val localSource: LocalSource,
+    private val jsSourceManager: JsSourceManager,
     private val downloadManager: Lazy<DownloadManager>,
 ) : SourceManager {
 
@@ -46,8 +49,11 @@ class AndroidSourceManager(
 
     init {
         scope.launch {
-            extensionManager.loadedExtensionsFlow
-                .collectLatest { extensions ->
+            combine(
+                extensionManager.loadedExtensionsFlow,
+                jsSourceManager.sources,
+            ) { extensions, jsSources -> extensions to jsSources }
+                .collectLatest { (extensions, jsSources) ->
                     val mutableMap = ConcurrentHashMap<Long, Source>(
                         mapOf(LocalSource.ID to localSource),
                     )
@@ -56,6 +62,10 @@ class AndroidSourceManager(
                             mutableMap[it.id] = it
                             registerStubSource(StubSource.from(it))
                         }
+                    }
+                    jsSources.forEach {
+                        mutableMap[it.id] = it
+                        registerStubSource(StubSource.from(it))
                     }
                     sourcesMapFlow.value = mutableMap
                 }

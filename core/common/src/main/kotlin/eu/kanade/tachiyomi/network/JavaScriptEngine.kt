@@ -1,12 +1,11 @@
 package eu.kanade.tachiyomi.network
 
 import android.content.Context
-import app.cash.quickjs.QuickJs
+import com.dokar.quickjs.QuickJs
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.Inject
 import dev.zacsweers.metro.SingleIn
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
 
 /**
  * Util for evaluating JavaScript in sources.
@@ -24,9 +23,12 @@ class JavaScriptEngine(context: Context) {
      * @param script JavaScript to execute.
      * @return Result of JavaScript code as a primitive type.
      */
-    suspend fun <T> evaluate(script: String): T = withContext(Dispatchers.Default) {
-        QuickJs.create().use {
-            it.evaluate(script) as T
+    suspend fun <T> evaluate(script: String): T {
+        val engine = QuickJs.create(Dispatchers.Default)
+        try {
+            return engine.evaluate<Any?>(script) as T
+        } finally {
+            engine.close()
         }
     }
 }

@@ -52,8 +52,10 @@ dependencies {
     // Sort
     implementation(libs.natural.comparator)
 
-    // JavaScript engine
-    implementation(libs.quickJs)
+    // JavaScript engine. Also used by :source-js; the previous QuickJS
+    // binding shipped a native library with the same file name, so both
+    // cannot be packaged together.
+    implementation("io.github.dokar3:quickjs-kt:1.1.3")
 
     testImplementation(libs.bundles.test)
     testImplementation(libs.kotlinx.coroutines.test)

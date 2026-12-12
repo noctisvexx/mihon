@@ -35,7 +35,7 @@ android {
     namespace = "eu.kanade.tachiyomi"
 
     defaultConfig {
-        applicationId = "app.mihon"
+        applicationId = "app.mihonjs"
 
         versionCode = 39
         versionName = "0.21.3"
@@ -214,6 +214,7 @@ dependencies {
     implementation(projects.core.navigation)
     implementation(projects.coreMetadata)
     implementation(projects.sourceApi)
+    implementation(projects.sourceJs)
     implementation(projects.sourceLocal)
     implementation(projects.data)
     implementation(projects.domain)
